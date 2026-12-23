@@ -30,33 +30,55 @@ packages=(
   # Hyprland family
   "hyprland"
   "hyprpaper"
+  "mpvpaper"
   "hypridle"
   "hyprlock"
+  "hyprsunset"
   "hyprpolkitagent"
+  "xdg-desktop-portal-hyprland"
+  "xdg-desktop-portal"
 
-  # Power menu
+  # Bar, launchers & menus
+  "waybar"
+  "walker"
+  "elephant"
   "wlogout"
+  "tofi"
+  "rofi"
 
-  # Shell
+  # Notifications
+  "dunst"
+
+  # Terminals & shell
+  "kitty"
   "alacritty"
   "zsh"
   "fastfetch"
 
-  # Runner
-  "tofi"
-  "rofi"
-
-  # Notification
-  "dunst"
-
-  # waybar-related
-  "waybar"
-  "network-manager-applet"
-  "blueman"
-  "brightnessctl"
+  # Audio
   "wireplumber"
   "libwireplumber"
   "pavucontrol"
+  "easyeffects"
+  "lsp-plugins"
+  "playerctl"
+  "pamixer"
+
+  # Clipboard & screenshots
+  "wl-clipboard"
+  "cliphist"
+  "grim"
+  "slurp"
+
+  # System & hardware
+  "brightnessctl"
+  "ddcutil"
+  "auto-cpufreq"
+  "nbfc-linux"
+  "network-manager-applet"
+  "blueman"
+  "btop"
+  "missioncenter"
 
   # NVIDIA driver
   "nvidia-dkms"
@@ -66,18 +88,8 @@ packages=(
   "otd-daemon"
   "otd-gui"
 
-  # CPU and fan control
-  "auto-cpufreq"
-  "nbfc-linux"
-
   # Screenshot & recording
-  "grim"
-  "slurp"
   "obs-studio"
-
-  # Clipboard
-  "wl-clipboard"
-  "cliphist"
 
   # Explorer
   "nemo"
@@ -85,7 +97,6 @@ packages=(
   # Documents
   "onlyoffice-bin"
 
-<<<<<<< HEAD
   # Media
   "loupe"
   "vlc"
@@ -98,65 +109,25 @@ packages=(
   "qbittorrent"
 
   # Utilities
-  "xdg-desktop-portal-hyprland"
-  "xdg-desktop-portal"
   "gnome-clocks"
   "gnome-calendar"
-  "btop"
   "base-devel"
   "git"
   "imagemagick"
   "gnome-disk-utility"
   "baobab"
-  "easyeffects"
-  "lsp-plugins"
-  "pamixer"
   "unzip"
   "zip"
-=======
-    # Media
-    "loupe"
-    "vlc"
-    "mpv"
-    "mpv-mpris"
-    "spotify"
-    "vesktop"
-    "lutris"
-    "wine"
-    "qbittorrent"
-
-    # Utilities
-    "xdg-desktop-portal-hyprland"
-    "xdg-desktop-portal"
-    "gnome-clocks"
-    "gnome-calendar"
-    "btop"
-    "base-devel"
-    "git"
-    "imagemagick"
-    "gnome-disk-utility"
-    "baobab"
-    "easyeffects"
-    "lsp-plugins"
-    "pamixer"
-    "unzip"
-    "zip"
->>>>>>> 27162b8 (Sync)
 
   # File sharing
   "warp"
 
-<<<<<<< HEAD
   # ADB capabilities
   "android-tools"
-  "easyeffects"
-=======
-    # ADB capabilities
-    "android-tools"
->>>>>>> 27162b8 (Sync)
 
   # Internet
   "firefox"
+  "zen-browser"
 
   # Theming
   "nwg-look"
@@ -166,6 +137,7 @@ packages=(
   "kvantum-qt5"
   "fluent-gtk-theme"
   "papirus-icon-theme"
+  "bibata-cursor-theme"
   "rose-pine-cursor"
   "rose-pine-hyprcursor"
 
@@ -174,7 +146,6 @@ packages=(
   "fcitx5-chinese-addons"
   "fcitx5-configtool"
 
-<<<<<<< HEAD
   # Fonts
   "adobe-source-code-pro-fonts"
   "noto-fonts-cjk"
@@ -185,18 +156,6 @@ packages=(
   "noto-fonts-emoji"
   "otf-font-awesome"
   "ttf-nerd-fonts-symbols-mono"
-=======
-    # Fonts
-    "adobe-source-code-pro-fonts"
-    "noto-fonts-cjk"
-    "noto-fonts"
-    "noto-fonts-extra"
-
-    # Emoji fonts
-    "noto-fonts-emoji"
-    "otf-font-awesome"
-    "ttf-nerd-fonts-symbols-mono"
->>>>>>> 27162b8 (Sync)
 )
 
 echo "🔍 Checking and installing packages..."

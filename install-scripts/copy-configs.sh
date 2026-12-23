@@ -32,7 +32,7 @@ copy_configs() {
     fi
 
     # Symlink other hypr configs
-    for file in hypridle.conf hyprlock.conf hyprpaper.conf; do
+    for file in hypridle.conf hyprlock.conf hyprpaper.conf hyprsunset.conf xdg-portal-hyprland; do
         if [ -f "$HYPR_DEST/$file" ]; then
             echo "Existing $file found. Skipping symlink."
         else
@@ -42,37 +42,43 @@ copy_configs() {
     done
 }
 
-
 # Function to create symlinks
 copy_symlinks() {
     echo "Creating symlinks for other configs..."
 
-    # Define an array of directories to loop over
+    # Map repo dir -> config dest dir
     declare -A dirs=(
         ["alacritty"]="$HOME/.config/alacritty"
         ["dunst"]="$HOME/.config/dunst"
-        ["mpv"]="$HOME/.config/mpv"
-        ["waybar"]="$HOME/.config/waybar"
-        ["tofi"]="$HOME/.config/tofi"
         ["fastfetch"]="$HOME/.config/fastfetch"
+        ["gtk/gtk-3.0"]="$HOME/.config/gtk-3.0"
+        ["gtk/gtk-4.0"]="$HOME/.config/gtk-4.0"
+        ["kitty"]="$HOME/.config/kitty"
         ["kvantum"]="$HOME/.config/Kvantum"
+        ["mpv"]="$HOME/.config/mpv"
         ["qt5ct"]="$HOME/.config/qt5ct"
         ["qt6ct"]="$HOME/.config/qt6ct"
-        ["alacritty"]="$HOME/.config/alacritty"
+        ["rofi"]="$HOME/.config/rofi"
+        ["tofi"]="$HOME/.config/tofi"
+        ["waybar"]="$HOME/.config/waybar"
         ["wlogout"]="$HOME/.config/wlogout"
     )
 
-    # Loop through each directory
     for dir in "${!dirs[@]}"; do
+        src="$SRC_DIR/$dir"
         dest="${dirs[$dir]}"
 
-        # Check if the destination directory exists and has files
-        if [ -d "$dest" ] && [ "$(ls -A $dest)" ]; then
+        if [ ! -d "$src" ]; then
+            echo "Source $src not found. Skipping."
+            continue
+        fi
+
+        if [ -d "$dest" ] && [ "$(ls -A "$dest" 2>/dev/null)" ]; then
             echo "Existing files found in $dest. Skipping symlink creation for $dir."
         else
             echo "Creating symlinks for $dir..."
             mkdir -p "$dest"
-            cp -s "$HOME/dotfiles/$dir/"* "$dest/"
+            cp -rsf "$src/." "$dest/" 2>/dev/null || cp -s "$src/"* "$dest/" 2>/dev/null || true
             echo "✅ Symlinks for $dir created!"
         fi
     done

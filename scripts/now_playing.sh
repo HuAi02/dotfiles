@@ -1,8 +1,14 @@
 #!/bin/bash
+# Now-playing line for hyprlock. Prints nothing when no track is active.
 
-output=$(playerctl metadata --format '♫ {{ title }} by {{ artist }} ♫' 2>/dev/null)
+title=$(playerctl metadata title 2>/dev/null) || exit 0
+[[ -n "$title" ]] || exit 0
+artist=$(playerctl metadata artist 2>/dev/null)
 
-# Escape HTML entities for Hyprlock compatibility
-escaped=$(echo "$output" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
+if [[ -n "$artist" ]]; then
+  output="♫ $title — $artist"
+else
+  output="♫ $title"
+fi
 
-echo "<b>$escaped</b>"
+printf '%s' "$output" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'

@@ -1,5 +1,9 @@
+@import url("/home/huai/.cache/wallpaper-theme/gtk-colors.css");
+
 * {
-  font-family: "Adwaita Mono";
+  /* Symbols Nerd Font Mono gives icon glyphs fixed cell widths so their
+     centers align; Adwaita Mono renders Latin letters and digits. */
+  font-family: "Symbols Nerd Font Mono", "Adwaita Mono";
   font-size: 14px;
 }
 
@@ -59,9 +63,9 @@ button:hover {
 }
 
 #workspaces button.active {
-  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  background: linear-gradient(135deg, @theme_accent_strong, @theme_accent);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 4px 12px @theme_glow;
 }
 
 #workspaces button.urgent {
@@ -97,6 +101,26 @@ button:hover {
 
 #idle_inhibitor.activated {
   color: #34d399;
+}
+
+/* Media player icon (click opens walker menu) */
+#custom-media {
+  color: #c4b5fd;
+  padding: 4px 0;
+  margin: 1px 4px;
+  min-width: 59px;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+#custom-media:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+#custom-media.idle {
+  color: rgba(255, 255, 255, 0.35);
 }
 
 #tray {
@@ -159,13 +183,33 @@ button:hover {
   background: rgba(239, 68, 68, 0.15);
 }
 
-#backlight,
+#backlight {
+  color: #fcd34d;
+}
+
 #custom-external-brightness {
   color: #fcd34d;
 }
 
 #pulseaudio {
   color: #f472b6;
+}
+
+#custom-wallpaper-volume {
+  color: #2dd4bf;
+  padding: 4px 0;
+  margin: 1px 4px;
+  min-width: 59px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+#custom-wallpaper-volume:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#custom-wallpaper-volume.muted {
+  color: rgba(255, 255, 255, 0.35);
 }
 
 tooltip {
@@ -186,3 +230,5 @@ tooltip label {
 #custom-external-brightness {
   min-width: 59px;
 }
+
+

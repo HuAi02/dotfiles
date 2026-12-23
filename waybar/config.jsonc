@@ -1,21 +1,22 @@
 {
     "name": "float",
     "layer": "top",
+    "reload_style_on_change": true,
     "position": "right",
     "mode": "dock",
     "width": 67,
     "exclusive": true,
     "passthrough": false,
     "gtk-layer-shell": true,
-    "on-sigusr1": "toggle",
-    "on-sigusr2": "reload",
+    "on-sigusr1": "hide",
+    "on-sigusr2": "show",
     "margin-top": 0,
     "margin-right": 0,
     "margin-left": 0,
     "margin-bottom": 0,
-    "modules-left": ["clock#date", "clock#time", "idle_inhibitor", "tray"],
+    "modules-left": ["clock#date", "clock#time", "idle_inhibitor", "custom/media", "tray"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["pulseaudio#speaker", "pulseaudio#microphone", "backlight", "custom/external-brightness", "battery", "memory", "cpu"],
+    "modules-right": ["pulseaudio#speaker", "custom/wallpaper-volume", "pulseaudio#microphone", "backlight", "custom/external-brightness", "battery", "memory", "cpu"],
 
     "hyprland/window": {
         "max-length": 100,
@@ -108,6 +109,21 @@
         "tooltip-format": "Speaker | {volume}%\n{desc}"
     },
 
+    "custom/wallpaper-volume": {
+        "exec": "bash ~/dotfiles/scripts/wallpaper-volume.sh status",
+        "interval": 2,
+        "signal": 5,
+        "return-type": "json",
+        "format": "{}",
+        "justify": "center",
+        "align": 0.5,
+        "on-click": "bash ~/dotfiles/scripts/wallpaper-select.sh --toggle-sound",
+        "on-click-right": "pavucontrol -t 3",
+        "on-scroll-up": "bash ~/dotfiles/scripts/wallpaper-volume.sh up",
+        "on-scroll-down": "bash ~/dotfiles/scripts/wallpaper-volume.sh down",
+        "tooltip": true
+    },
+
     "pulseaudio#microphone": {
         "format": "󰍬\n{source_volume:02d}%",
         "format-source": "󰍬\n{source_volume:02d}%",
@@ -130,6 +146,7 @@
         "tooltip-format": "Brightness: {percent}%",
         "tooltip": true,
         "format-icons": ["󰃞", "󰃟", "󰃝", "󰃠"],
+        "on-click": "bash ~/dotfiles/scripts/toggle_brightness.sh",
         "on-scroll-up": "brightnessctl set +5%",
         "on-scroll-down": "brightnessctl set 5%-",
         "smooth-scrolling-threshold": 1
@@ -142,6 +159,7 @@
         "signal": 4,
         "justify": "center",
         "align": 0.5,
+        "on-click": "bash ~/dotfiles/scripts/external_brightness.sh toggle; pkill -RTMIN+4 waybar",
         "on-scroll-up": "bash ~/dotfiles/scripts/external_brightness.sh up; pkill -RTMIN+4 waybar",
         "on-scroll-down": "bash ~/dotfiles/scripts/external_brightness.sh down; pkill -RTMIN+4 waybar",
         "tooltip": true
@@ -149,6 +167,11 @@
 
     "hyprland/workspaces": {
         "format": "{icon}",
+        "tooltip": true,
+        "tooltips": {
+            "default": "{name}",
+            "empty": ""
+        },
         "format-icons": {
             "1": "壹",
             "2": "貳",
@@ -164,5 +187,19 @@
         },
         "on-scroll-up": "hyprctl dispatch workspace e-1",
         "on-scroll-down": "hyprctl dispatch workspace e+1"
+    },
+
+    "custom/media": {
+        "exec": "bash ~/dotfiles/scripts/waybar_media.sh",
+        "interval": 2,
+        "return-type": "json",
+        "format": "{}",
+        "justify": "center",
+        "align": 0.5,
+        "on-click": "bash ~/dotfiles/scripts/waybar_media_menu.sh",
+        "on-click-right": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous",
+        "tooltip": true
     }
 }

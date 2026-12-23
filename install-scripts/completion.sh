@@ -1,7 +1,7 @@
 #!/bin/bash
+set -euo pipefail
 
-echo "🔧 Enabling and starting SDDM service..."
-
+echo "🔧 Enabling SDDM service..."
 sudo systemctl enable sddm.service
-sudo systemctl start sddm.service
-sudo systemctl status sddm.service
+
+echo "ℹ️  SDDM enabled. It will start on next boot (or run: sudo systemctl start sddm.service)."

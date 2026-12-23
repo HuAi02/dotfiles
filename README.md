@@ -62,6 +62,7 @@ Main packages used by this setup:
 # Compositor & Hyprland family
 hyprland
 hyprpaper
+mpvpaper
 hypridle
 hyprlock
 hyprsunset
@@ -147,6 +148,7 @@ spotify
 | `SUPER + P` | Pin window |
 | `SUPER + 1..0` | Switch workspace |
 | `SUPER + SHIFT + 1..0` | Move window to workspace |
+| `ALT + Tab` | Swap windows between the main and secondary monitors |
 | `SUPER + S` | Toggle scratchpad (`special:magic`) |
 | `SUPER + W` | Toggle Waybar |
 | `SUPER + H` | Clipboard history (walker + cliphist) |
@@ -156,6 +158,7 @@ spotify
 | `CTRL + Print` | Full screenshot to clipboard |
 | `ALT + P` / `ALT + SHIFT + P` | Save screenshot region / full screen |
 | `CTRL + ALT + W` | Wallpaper picker |
+| `CTRL + ALT + M` | Toggle video wallpaper sound |
 | `SUPER + I` | Edit Hyprland config |
 
 Media, brightness, and microphone keys are bound to `wpctl`, `brightnessctl`,

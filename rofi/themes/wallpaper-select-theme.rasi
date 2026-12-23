@@ -2,83 +2,130 @@ configuration {
     modi:                        "drun";
     show-icons:                  true;
     drun-display-format:         "{name}";
-    font:                        "Source Code Pro 10";
+    font:                        "Adwaita Mono 10";
 }
 
 * {
-    main-bg: #22222299;
-    main-fg: #fbf1c7;
-    select-bg: #ffffff4d;
-    select-fg: #FFFFFF;
+    /* Populated by wallpaper-select.sh from the current wallpaper */
+    accent:          env(ROFI_ACCENT, #a78bfa);
+    accent-strong:   env(ROFI_ACCENT_STRONG, #7c3aed);
+    bg-panel:        env(ROFI_PANEL_BG, rgba(10, 12, 18, 0.58));
+    bg-selected:     env(ROFI_SELECTED_BG, rgba(124, 58, 237, 0.40));
+    border-soft:     env(ROFI_BORDER_SOFT, rgba(255, 255, 255, 0.14));
+    border-active:   env(ROFI_BORDER_ACTIVE, #a78bfa);
+    scroll-handle:   env(ROFI_SCROLL_HANDLE, rgba(167, 139, 250, 0.55));
+
+    bg-card:         rgba(255, 255, 255, 0.065);
+    fg:              #f3f4f6;
 }
 
 window {
     enabled:                     true;
     fullscreen:                  false;
-    height:                      600px;
-    width:                       800px;
+    width:                       20%;
+    height:                      100%;
+    location:                    west;
+    anchor:                      west;
     transparency:                "real";
     cursor:                      "default";
     spacing:                     0px;
     padding:                     0px;
-    border:                      1px;
-    border-radius:               8px;
-    border-color:                #373737;
-    background-color:            transparent;
+    border:                      0px 1px 0px 0px;
+    border-radius:               0px;
+    border-color:                @border-soft;
+    background-color:            @bg-panel;
 }
 
 mainbox {
     enabled:                     true;
-    children:                    [ "listview" ];
-    background-color:            @main-bg;
+    children:                    [ "textbox-title", "listview" ];
+    background-color:            transparent;
+    padding:                     18px 16px 16px 16px;
+    spacing:                     14px;
+}
+
+textbox-title {
+    enabled:                     true;
+    str:                         "Wallpapers";
+    font:                        "Adwaita Mono Bold 11";
+    text-color:                  @accent;
+    background-color:            transparent;
+    padding:                     2px 4px;
+    expand:                      false;
 }
 
 listview {
     enabled:                     true;
-    layout:                      vertical;  // <- Grid layout
-    columns:                     5;           // <- Number of columns
+    layout:                      vertical;
+    flow:                        horizontal;
+    columns:                     2;
+    lines:                       6;
     spacing:                     10px;
-    padding:                     10px 10px;
-    cycle:                       false;
-    dynamic:                     false;
-    scrollbar:                   false;
-    reverse:                     false;
-    fixed-height:                true;
+    padding:                     0px;
+    scrollbar:                   true;
+    fixed-height:                false;
     fixed-columns:               true;
-    cursor:                      "BreezeX-RosePine-Linux";
+    dynamic:                     false;
+    cycle:                       false;
+    reverse:                     false;
+    cursor:                      "default";
     background-color:            transparent;
-    text-color:                  @main-fg;
+    text-color:                  @fg;
 }
 
 element {
     enabled:                     true;
-    orientation:                 vertical;    // <- Vertical within each item
-    spacing:                     10px;
-    padding:                     10px;
-    border-radius:               12px;
+    orientation:                 vertical;
+    padding:                     6px;
+    spacing:                     0px;
+    border:                      1px;
+    border-color:                transparent;
+    border-radius:               14px;
+    background-color:            @bg-card;
+    text-color:                  @fg;
     cursor:                      pointer;
-    background-color:            transparent;
-    text-color:                  @main-fg;
+}
+
+element normal.normal {
+    background-color:            @bg-card;
+    text-color:                  @fg;
+}
+
+element alternate.normal {
+    background-color:            @bg-card;
+    text-color:                  @fg;
 }
 
 element selected.normal {
-    background-color:            @select-bg;
-    text-color:                  @select-fg;
+    background-color:            @bg-selected;
+    border-color:                @border-active;
+    text-color:                  @fg;
 }
 
 element-icon {
-    size:                        125px;       // Size of image preview
-    cursor:                      inherit;
-    border-radius:               8px;
-    background-color:            transparent;
+    size:                        140px;
+    horizontal-align:            0.5;
+    vertical-align:              0.5;
+    border-radius:               10px;
+    background-color:            rgba(0, 0, 0, 0.25);
     text-color:                  inherit;
+    cursor:                      inherit;
 }
 
 element-text {
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
-    padding:                     5px;
-    cursor:                      inherit;
+    enabled:                     false;
+}
+
+scrollbar {
+    width:                       4px;
+    padding:                     0px;
+    border:                      0px;
+    handle-width:                4px;
+    handle-color:                @scroll-handle;
     background-color:            transparent;
-    text-color:                  inherit;
+}
+
+mode-switcher {
+    border:                      0px;
+    background-color:            transparent;
 }

@@ -1,35 +1,31 @@
 #!/bin/bash
+set -euo pipefail
 
-echo "Making install scripts executable..."
-chmod +x ./install-scripts/*
-chmod +x ./scripts/*
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
 
-# Run install_yay.sh
-echo "Running enable-yay.sh..."
+echo "==> Making scripts executable..."
+chmod +x ./install-scripts/* ./scripts/* 2>/dev/null || true
+
+echo "==> Installing yay (if missing)..."
 ./install-scripts/enable-yay.sh
 
-# Run install-packages.sh
-echo "Running install-packages.sh..."
+echo "==> Installing packages..."
 ./install-scripts/install-packages.sh
 
-# Run sddm-theme.sh
-echo "Running sddm-theme.sh..."
+echo "==> Installing SDDM Astronaut theme..."
 ./install-scripts/set-sddm-theme.sh
 
-# Run install_fluent_kde.sh
-echo "Running install-fluent-kde.sh..."
+echo "==> Installing Fluent KDE theme..."
 ./install-scripts/install-fluent-kde.sh
 
-# Run copy-configs.sh
-echo "Running copy-configs.sh..."
+echo "==> Copying/symlinking configs into ~/.config..."
 ./install-scripts/copy-configs.sh
 
-# Run update-locale.sh
-echo "Running update-locale.sh..."
+echo "==> Updating locale..."
 ./install-scripts/update-locale.sh
 
-# Run completion.sh
-echo "Running completion.sh..."
+echo "==> Enabling services / finishing up..."
 ./install-scripts/completion.sh
 
-echo "All scripts executed!"
+echo "✅ All scripts executed!"

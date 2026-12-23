@@ -1,13 +1,12 @@
 #!/bin/bash
+set -euo pipefail
 
-# Clone the Fluent KDE repository
-git clone https://github.com/vinceliuice/Fluent-kde.git
+# Installs Fluent KDE theme into a temp dir to avoid cluttering the repo.
+tmpdir="$(mktemp -d)"
+cleanup() { rm -rf "$tmpdir"; }
+trap cleanup EXIT
 
-# Navigate into the cloned directory
-cd Fluent-kde
-
-# Make the install.sh script executable (in case it isn't)
+git clone --depth=1 https://github.com/vinceliuice/Fluent-kde.git "$tmpdir/Fluent-kde"
+cd "$tmpdir/Fluent-kde"
 chmod +x install.sh
-
-# Run the install.sh script
 ./install.sh

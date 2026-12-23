@@ -1,13 +1,6 @@
 #!/bin/bash
 
-# # Path to your existing toggle script
-# WAYBAR_SCRIPT="$HOME/dotfiles/scripts/toggle_waybar.sh"
-#
-# # Run the Waybar toggle
-# "$WAYBAR_SCRIPT"
+# Toggle the scratchpad. Waybar hiding is handled automatically by
+# special_workspace_waybar.sh, so this works for any way of entering/leaving.
 
-# Wait for Waybar animation to finish (adjust as needed)
-sleep 1s
-
-# Switch to special workspace
-hyprctl dispatch togglespecialworkspace magic
+exec hyprctl dispatch 'hl.dsp.workspace.toggle_special("magic")'

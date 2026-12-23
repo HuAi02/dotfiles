@@ -481,4 +481,9 @@
 #    appname = "some_volume_notifiers"
 #    set_stack_tag = "volume"
 #
+# Persist every non-low notification for scripts/notif-history.sh
+# (dmenu viewer bound to Super+Shift+N). Script args: appname summary body icon urgency.
+[notif-history-log]
+    script = /home/huai/dotfiles/scripts/notif-log.sh
+
 # vim: ft=cfg

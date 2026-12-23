@@ -1,10 +1,6 @@
 #!/bin/bash
 
-# Check if Waybar is running
-if pgrep -x "waybar" >/dev/null; then
-  # If Waybar is running, kill it
-  kill -SIGUSR1 $(pidof waybar)
-else
-  # If Waybar is not running, start it
-  kill -SIGUSR1 $(pidof waybar)
-fi
+# Toggle Waybar visibility using absolute hide/show signals, so it can never
+# desync from other visibility changes (special workspace, etc.).
+
+exec "$(cd "$(dirname "$(readlink -f "$0")")" && pwd)/waybar_visibility.sh" toggle
